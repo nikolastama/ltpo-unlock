@@ -1,6 +1,6 @@
 # KernelSU installer hook (sourced by the installer).
 
-ui_print "- LTPO Unlock v3 for OnePlus 15 (AD296 panel) on LineageOS"
+ui_print "- LTPO Unlock for OnePlus 15 (AD296 or AA601 panel) on LineageOS"
 
 if [ -n "$(getprop ro.build.version.oplusrom)" ]; then
     abort "! This is stock ColorOS/OxygenOS, which already runs LTPO. Not installing."
@@ -17,7 +17,7 @@ prj=$(getprop ro.boot.prjname)
 case "$dev:$prj" in
     infiniti:*|OP611FL1:*|*:24863) ;;
     *) ui_print "! Device is '$dev' (project '$prj'), not a OnePlus 15."
-       ui_print "! Tuned for the OnePlus 15 AD296 panel; installing anyway." ;;
+       ui_print "! Tuned for the OnePlus 15 panels (AD296, AA601); installing anyway." ;;
 esac
 
 set_perm_recursive "$MODPATH" 0 0 0755 0644

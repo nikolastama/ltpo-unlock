@@ -1,7 +1,7 @@
 #!/system/bin/sh
 # LTPO Unlock daemon (v3). Started once per boot by boot-completed.sh.
 #
-# What stock OxygenOS does (CPH2745 17.0.1.201, AD296 panel)
+# What stock OxygenOS does (CPH2745 17.0.1.201, AD296 and AA601 panels)
 # ----------------------------------------------------------
 # - The panel has Standard-ADFR (SA) timings at 120/90/60Hz. In an SA timing
 #   the panel shows every frame it gets and, when no frame comes, refreshes
@@ -80,8 +80,8 @@ IDLE_S=$(awk -v m="$IDLE_MS" 'BEGIN { printf "%.3f", m / 1000 }')
 TEST_FPS=30
 
 # Panel DBV at 50/30/20/10 nits, from stock display_brightness_config_P_3.xml
-# (AD296). Bands match multimedia_display_adfr2minfps_config.xml
-# panelnit_level "50 30 20 10".
+# (AD296) and _P_7.xml (AA601), which agree at these levels. Bands match
+# multimedia_display_adfr2minfps_config.xml panelnit_level "50 30 20 10".
 DBV_50=1162
 DBV_30=921
 DBV_20=766

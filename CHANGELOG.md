@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.2
+
+- Names both OnePlus 15 panels, AD296 and AA601. Stock uses the same
+  brightness levels on both, so the behaviour is unchanged.
+
 ## v3.1
 
 - The Action button is a one-press check: it waits a few seconds and shows

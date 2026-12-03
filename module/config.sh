@@ -1,7 +1,7 @@
 # LTPO Unlock settings. Edit, then reboot: the daemon reads this file once,
 # when it starts.
 
-# Panel timing to pin: 120, 90 or 60. These are the only AD296 timings that
+# Panel timing to pin: 120, 90 or 60. These are the only panel timings that
 # have a Standard-ADFR min-fps table in the LineageOS device tree.
 # (Stock OxygenOS also has one for 165Hz; LineageOS's dtbo does not.)
 LOCK_HZ=120

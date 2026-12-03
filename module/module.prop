@@ -1,7 +1,7 @@
 id=ltpo_unlock
 name=LTPO Unlock (OnePlus 15 / LineageOS)
-version=v3.1
-versionCode=5
+version=v3.2
+versionCode=6
 author=nikola
-description=Stock-like LTPO for the AD296 panel: pins the 120Hz Standard-ADFR timing, keeps 120Hz while you touch, drops to 1Hz 2.5s after you stop, and applies stock OxygenOS anti-flicker floors by brightness. Event-driven, no polling. All changes live in RAM.
+description=Stock-like LTPO for the OnePlus 15: pins the 120Hz Standard-ADFR timing, keeps 120Hz while you touch, drops to 1Hz 2.5s after you stop, and applies stock OxygenOS anti-flicker floors by brightness. Event-driven, no polling. All changes live in RAM.
 updateJson=https://raw.githubusercontent.com/nikolastama/ltpo-unlock/main/update.json
