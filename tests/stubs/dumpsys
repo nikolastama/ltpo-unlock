@@ -1,0 +1,30 @@
+#!/bin/bash
+# Fake dumpsys: display modes from $MODES, SurfaceFlinger pin flag, and
+# PowerManager wakefulness.
+# line ID HZ WIDTH HEIGHT GROUP
+line() {
+    echo "DisplayMode{id=$1, width=$3, height=$4, xDpi=455.0535, yDpi=448.46368, peakRefreshRate=$2.00001, vsyncRate=$2.00001, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=11333333, supportedHdrTypes=[4, 1, 2, 3], group=$5}"
+}
+case "$1" in
+display)
+    [ -f "$T/dm_down" ] && exit 0
+    echo "  mSfDisplayModes="
+    grep -v '^#' "$MODES" | while read -r id hz w h g skew; do echo "    $(line "$id" "$hz" "$w" "$h" "$g")"; done
+    set -- $(awk -v a="$(cat "$T/active")" '$1 == a' "$MODES")
+    echo "  mActiveSfDisplayMode=$(line "$1" "$2" "$3" "$4" "$5")"
+    ;;
+SurfaceFlinger)
+    echo "debugDisplayModeSetByBackdoor=$(cat "$T/pinned")"
+    ;;
+power)
+    if [ -f "$T/wakefulness" ]; then
+        echo "  mWakefulness=$(cat "$T/wakefulness")"
+        exit 0
+    fi
+    case "$(cat "$T/props/debug.tracing.screen_state" 2>/dev/null)" in
+        2) echo "  mWakefulness=Awake" ;;
+        3|4) echo "  mWakefulness=Dozing" ;;
+        *) echo "  mWakefulness=Asleep" ;;
+    esac
+    ;;
+esac

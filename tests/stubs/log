@@ -1,0 +1,4 @@
+#!/bin/bash
+# Fake log -t TAG MESSAGE: append to the event log.
+shift 2
+echo "$(date +%S.%N | cut -c1-6) LOG $*" >> "$T/out.log"

@@ -1,0 +1,28 @@
+#!/bin/bash
+# Fake "service call SurfaceFlinger": 1004 logs a composite; 1035 pins a
+# mode and, like the kernel, resets min fps to the new timing's rate.
+[ "$1 $2" = "call SurfaceFlinger" ] || exit 1
+now() { date +%S.%N | cut -c1-6; }
+case "$3" in
+1004)
+    echo "$(now) KICK" >> "$T/out.log"
+    ;;
+1035)
+    set -- $(awk -v a="$5" '$1 == a' "$MODES")
+    if [ -z "$1" ]; then
+        echo false > "$T/pinned"
+        echo "$(now) UNPIN" >> "$T/out.log"
+        exit 0
+    fi
+    echo true > "$T/pinned"
+    if [ "$(cat "$T/active")" != "$1" ]; then
+        (
+            sleep 0.2
+            echo "$2" > "$T/sys/min_fps"
+            echo "$1" > "$T/active"
+            echo "$(now) SWITCH to mode $1 (${3}x$4 ${2}Hz, h_skew $6), min fps reset to $2" >> "$T/out.log"
+        ) &
+    fi
+    ;;
+esac
+echo "Result: Parcel(NULL)"

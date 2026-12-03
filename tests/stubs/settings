@@ -1,0 +1,4 @@
+#!/bin/bash
+# Fake settings get NAMESPACE KEY: files under $T/settings, else "null".
+[ "$1" = get ] || exit 0
+cat "$T/settings/$3" 2>/dev/null || echo null

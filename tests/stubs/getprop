@@ -1,0 +1,3 @@
+#!/bin/bash
+# Fake getprop: one file per property under $T/props.
+cat "$T/props/$1" 2>/dev/null

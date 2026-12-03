@@ -1,0 +1,5 @@
+# Only Oplus-ADFR timings at 120Hz: calibration must give up and unpin.
+# id  hz   width height group h_skew
+0     60   1272  2772   0     1
+1     120  1272  2772   1     2
+2     120  1272  2772   0     2

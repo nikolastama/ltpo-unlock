@@ -1,0 +1,4 @@
+#!/bin/bash
+# Fake resetprop: only -w NAME OLD (block until NAME differs from OLD).
+[ "$1" = -w ] || exit 0
+while [ "$(cat "$T/props/$2" 2>/dev/null)" = "$3" ]; do sleep 0.05; done

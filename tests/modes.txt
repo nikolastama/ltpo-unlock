@@ -1,0 +1,11 @@
+# Fake display modes, like LineageOS on the OnePlus 15 plus one Oplus-ADFR
+# (OA) 120Hz timing, which ignores min fps, to exercise calibration.
+# h_skew: 0 standard ADFR, 1 standard MFR, 2 Oplus ADFR.
+# id  hz   width height group h_skew
+0     60   1272  2772   0     1
+1     120  1272  2772   1     2
+2     120  1272  2772   0     0
+3     90   1272  2772   0     0
+4     165  1272  2772   0     0
+5     120  1080  2354   5     0
+6     60   1080  2354   5     1

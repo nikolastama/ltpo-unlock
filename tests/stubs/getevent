@@ -1,0 +1,25 @@
+#!/bin/bash
+# Fake getevent: -pl lists a gpio-keys device and a touchscreen;
+# -lq streams whatever the test appends to $T/touch.
+if [ "$1" = -pl ]; then
+    cat <<'X'
+add device 1: /dev/input/event2
+  name:     "gpio-keys"
+  events:
+    KEY (0001): KEY_VOLUMEDOWN
+  input props:
+    <none>
+add device 2: /dev/input/event7
+  name:     "touchpanel"
+  events:
+    KEY (0001): BTN_TOOL_FINGER       BTN_TOUCH
+    ABS (0003): ABS_MT_SLOT           : value 0, min 0, max 9, fuzz 0, flat 0, resolution 0
+                ABS_MT_POSITION_X     : value 0, min 0, max 20351, fuzz 0, flat 0, resolution 0
+                ABS_MT_TRACKING_ID    : value 0, min 0, max 65535, fuzz 0, flat 0, resolution 0
+  input props:
+    INPUT_PROP_DIRECT
+X
+    exit 0
+fi
+[ "$1" = -lq ] && [ "$2" = /dev/input/event7 ] || exit 1
+exec tail -n 0 -f "$T/touch"

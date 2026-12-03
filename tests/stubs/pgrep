@@ -1,0 +1,8 @@
+#!/bin/bash
+# Fake pgrep -P PPID, from ps (Git Bash has no pgrep).
+[ "$1" = -P ] || exit 1
+if ps -o pid= -o ppid= >/dev/null 2>&1; then
+    ps -e -o pid= -o ppid= | awk -v p="$2" '$2 == p { print $1 }'
+else
+    ps -a | awk -v p="$2" 'NR > 1 && $2 == p { print $1 }'
+fi
